@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pine-50: #f0f4f0;
+  --color-pine-100: #dfe8e0;
+  --color-pine-200: #c2d3c6;
+  --color-pine-300: #9cb5a4;
+  --color-pine-400: #6f9379;
+  --color-pine-500: #4d7359;
+  --color-pine-600: #3a5c46;
+  --color-pine-700: #2b4737;
+  --color-pine-800: #20382b;
+  --color-pine-850: #1a2e24;
+  --color-pine-900: #14241b;
+  --color-pine-950: #0b1712;
+
+  --color-paper: #f3efe4;
+  --color-paper-deep: #e9e2d0;
+  --color-ink: #161b17;
+
+  --color-apricot-200: #f7d9a8;
+  --color-apricot-300: #f2c078;
+  --color-apricot-400: #eaa64e;
+  --color-apricot-500: #dd8f2b;
+  --color-apricot-600: #c0751a;
+  --color-apricot-700: #9c5d13;
+
+  --color-kalash-300: #e08a6f;
+  --color-kalash-400: #cd5a3c;
+  --color-kalash-500: #b04027;
+  --color-kalash-600: #8f301d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-pine-950 text-paper font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-apricot-500);
+  color: var(--color-pine-950);
+}
+
+/* ---------- scroll reveals ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal="left"] { transform: translateX(-36px); }
+[data-reveal="right"] { transform: translateX(36px); }
+[data-reveal="scale"] { transform: scale(0.93); }
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- line-mask title reveal ---------- */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mask-line.is-in > span { transform: translateY(0); }
+
+/* ---------- ken burns ---------- */
+@keyframes kenburns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -2%); }
+}
+.animate-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+.marquee-hover:hover .animate-marquee { animation-play-state: paused; }
+
+/* ---------- scroll cue ---------- */
+@keyframes cueDrop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.animate-cue { animation: cueDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+/* ---------- slow drift for ornaments ---------- */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -10px) rotate(2deg); }
+}
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+
+/* ---------- film grain overlay ---------- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* ---------- menu dotted leader ---------- */
+.leader {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.28;
+  transform: translateY(-0.3em);
+  min-width: 1.5rem;
+}
+
+/* ---------- forms ---------- */
+input[type="date"] { color-scheme: dark; }
+input, select, textarea { outline: none; }
+
+/* ---------- underline slide ---------- */
+.u-slide {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.u-slide:hover, .group:hover .u-slide { background-size: 100% 1.5px; }
+
+/* ---------- custom scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-pine-950); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-pine-700);
+  border-radius: 8px;
+  border: 2px solid var(--color-pine-950);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-apricot-600); }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal], .mask-line > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
